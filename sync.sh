@@ -4,10 +4,11 @@ set -e
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 
-configs=(hypr waybar rofi swaync)
+configs=(hypr waybar rofi swaync quickshell/spotlight)
 
 for cfg in "${configs[@]}"; do
     echo "Sincronizando $cfg..."
+    mkdir -p "$DOTFILES/.config/$cfg"
     rsync -a --delete \
         "$HOME/.config/$cfg/" \
         "$DOTFILES/.config/$cfg/"

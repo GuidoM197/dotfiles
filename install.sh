@@ -5,7 +5,7 @@ set -e
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 
 # Paquetes referenciados por los scripts/configs de este repo (hypr, waybar,
-# rofi, swaync). Detectados escaneando exec-once, keybinds y comandos de
+# rofi, swaync, quickshell). Detectados escaneando exec-once, keybinds y comandos de
 # botones/módulos. Todos están en repos oficiales/CachyOS salvo wallust (AUR).
 pacman_pkgs=(
     hyprland waybar rofi swaync
@@ -14,6 +14,9 @@ pacman_pkgs=(
     blueman playerctl pamixer brightnessctl
     nwg-look udiskie kitty network-manager-applet
     jq socat awww polkit-gnome
+    # barra de búsqueda (quickshell/spotlight)
+    quickshell fd wl-clipboard xdg-utils libqalculate
+    adwaita-fonts ttf-jetbrains-mono-nerd
 )
 aur_pkgs=(wallust)
 
@@ -38,7 +41,7 @@ install_deps() {
     fi
 }
 
-configs=(hypr waybar rofi swaync)
+configs=(hypr waybar rofi swaync quickshell/spotlight)
 
 restore_configs() {
     for cfg in "${configs[@]}"; do
